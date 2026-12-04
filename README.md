@@ -1,4 +1,4 @@
-# DeepHEx enables expression-guided multimodal reconstruction of native tissue architecture and biological landscapes
+# DeepHEx enables expression-guided reconstruction of super-resolution spatial transcriptomes via complementary fusion
 
 
 ## Overview

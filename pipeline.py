@@ -8,14 +8,6 @@ from utils import get_model as train_load_model
 from utils import export_deephex_results, set_global_seed
 from model import DeepHEx
 from data import SpotDataset, get_center_coordinates_rounded, get_patches_genes_test
-from scipy.interpolate import interp1d
-from numpy.lib.stride_tricks import as_strided
-
-def dimensionality_reduction(arr, target_size):
-    x = np.arange(arr.shape[-1])
-    f = interp1d(x, arr, axis=-1)
-    arr_compressed = f(np.linspace(0, arr.shape[-1] - 1, target_size))
-    return arr_compressed
 
 def pad(emd, num):
     h, w = emd.shape[0], emd.shape[1]
@@ -82,18 +74,18 @@ def get_data(prefix, enhance=False):
 def _get_enhanced_paths(prefix):
     """Return a matching pair of high-resolution count and location files.
 
-    ``GetHr.py`` writes ``HRcnts111.csv``/``HRlocs111.csv`` whereas older
-    preprocessed demos use ``HRcnts.csv``/``HRlocs.csv``.  Supporting both keeps
-    fresh runs and the released Zenodo demos compatible.
+    ``GetHr.py`` writes ``HRcnts.csv``/``HRlocs.csv``. Legacy
+    ``HRcnts111.csv``/``HRlocs111.csv`` files are also accepted for backward
+    compatibility with earlier runs.
     """
 
     root = Path(prefix)
-    if (root / "HRcnts111.csv").is_file() and (root / "HRlocs111.csv").is_file():
-        return root / "HRcnts111.csv", root / "HRlocs111.csv"
     if (root / "HRcnts.csv").is_file() and (root / "HRlocs.csv").is_file():
         return root / "HRcnts.csv", root / "HRlocs.csv"
+    if (root / "HRcnts111.csv").is_file() and (root / "HRlocs111.csv").is_file():
+        return root / "HRcnts111.csv", root / "HRlocs111.csv"
     raise FileNotFoundError(
-        f"Neither HRcnts111.csv/HRlocs111.csv nor HRcnts.csv/HRlocs.csv "
+        f"Neither HRcnts.csv/HRlocs.csv nor HRcnts111.csv/HRlocs111.csv "
         f"were found in {root}"
     )
 
@@ -131,7 +123,6 @@ def normalize(embs, cnts):
     embs = embs.copy()
     cnts = cnts.copy()
 
-    # TODO: check if adjsut_weights in extract_features can be skipped
     embs_mean = np.nanmean(embs, (0, 1))
     embs_std = np.nanstd(embs, (0, 1))
     embs -= embs_mean

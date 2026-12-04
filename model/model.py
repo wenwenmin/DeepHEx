@@ -4,15 +4,6 @@ import math
 import pytorch_lightning as pl
 from torch.optim import Adam
 from utils import get_disk_mask
-import numpy as np
-
-def normalize_data(data):
-
-    min_vals = np.min(data, axis=(1, 2), keepdims=True)
-    max_vals = np.max(data, axis=(1, 2), keepdims=True)
-
-    normalized_data = (data - min_vals) / (max_vals - min_vals)
-    return normalized_data
 
 class CrossAttentionLayer(nn.Module):
     def __init__(self, embed_dim, q_dim, kv_dim, num_heads):
@@ -29,11 +20,10 @@ class CrossAttentionLayer(nn.Module):
 
     def forward(self, query, key, value, mask=None):
         """
-        :param query: (batch_size, query_len, embed_dim)
-        :param key: (batch_size, key_len, embed_dim)
-        :param value: (batch_size, value_len, embed_dim)
-        :param mask: (batch_size, query_len, key_len)
-        :return: output, attention_weights
+        :param query: (batch_size, query_len, q_dim)
+        :param key: (batch_size, key_len, kv_dim)
+        :param value: (batch_size, value_len, kv_dim)
+        :return: output of shape (batch_size, query_len, embed_dim)
         """
         B, N1, _ = query.shape
         _, N2, _ = key.shape

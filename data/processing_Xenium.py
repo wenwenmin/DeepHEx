@@ -438,8 +438,8 @@ if __name__ == '__main__':
     parser.add_argument(
         '--data_dir', 
         type=str, 
-        default='/home/nas3/biod/xueshuailin/data/super-resolution-task/Xenium/demo/', 
-        help='Base directory containing all data (e.g., "/../mouse-brain/").'
+        default='./data/xenium_demo/', 
+        help='Base directory containing all data (e.g., "./data/xenium_demo/").'
     )
     parser.add_argument(
         '--sample_size', 

@@ -1,14 +1,7 @@
 from torch.utils.data import Dataset
 import numpy as np
 from scipy.spatial import cKDTree
-from scipy.interpolate import interp1d
 from utils import get_disk_mask
-
-def dimensionality_reduction(arr, target_size):
-    x = np.arange(arr.shape[-1])
-    f = interp1d(x, arr, axis=-1)
-    arr_compressed = f(np.linspace(0, arr.shape[-1] - 1, target_size))
-    return arr_compressed
 
 class SpotDataset(Dataset):
 
